@@ -1,0 +1,147 @@
+﻿@model GroepslidDetailsViewModel
+
+@{
+    ViewData["Title"] = "Groepslid details";
+}
+<div class="container py-5">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-2">
+                Details van <span style="color: var(--aqua-secondary);">@Model.Voornaam @Model.Naam</span>
+            </h1>
+            <p class="text-muted mb-0">Bekijk de gegevens en trainerhistoriek van deze zwemmer.</p>
+        </div>
+
+        <a asp-action="Index" class="aqua-btn aqua-btn-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Terug
+        </a>
+    </div>
+    @if (TempData["Success"] is string melding)
+    {
+        <div class="aqua-alert aqua-alert-success mb-4" id="successAlert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @melding
+        </div>
+    }
+
+    @if (TempData["Error"] is string foutmelding)
+    {
+        <div class="aqua-alert aqua-alert-danger mb-4">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @foutmelding
+        </div>
+    }
+    <div class="aqua-card mb-4">
+        <h2 class="aqua-card-title">Persoonlijke gegevens</h2>
+
+
+        <table class="table aqua-details-table">
+            <tbody>
+                <tr>
+                    <th>Lidnummer:</th>
+                    <td>@Model.UniekNummer</td>
+                </tr>
+                <tr>
+                    <th>Voornaam:</th>
+                    <td>@Model.Voornaam</td>
+                </tr>
+                <tr>
+                    <th>Naam:</th>
+                    <td>@Model.Naam</td>
+                </tr>
+                <tr>
+                    <th>Geboortedatum:</th>
+                    <td>@(Model.Geboortedatum?.ToString("dd/MM/yyyy") ?? "-")</td>
+                </tr>
+                <tr>
+                    <th>Geslacht:</th>
+                    <td>@Model.Geslacht</td>
+                </tr>
+                <tr>
+                    <th>Federatienummer:</th>
+                    <td>@(Model.FederatieNummer ?? "-")</td>
+                </tr>
+                <tr>
+                    <th>Status:</th>
+                    <td>
+                       <span class="aqua-badge @(Model.IsActief ? "aqua-badge-success" : "aqua-badge-danger")">
+                         @(Model.IsActief ? "Actief" : "Inactief")
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="aqua-card-title">Trainerhistoriek</h2>
+
+    <div class="aqua-table-container mb-4">
+        <table class="aqua-table">
+            <thead>
+                <tr>
+                    <th>Trainer</th>
+                    <th>Datum vanaf</th>
+                    <th>Datum tot</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.TrainersAlsZwemmer.Any())
+                {
+                    <tr>
+                        <td colspan="3">Geen trainerhistoriek beschikbaar.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var trainer in Model.TrainersAlsZwemmer.OrderByDescending(t => t.DatumVanaf))
+                    {
+                        <tr>
+                            <td>@trainer.ToString()</td>
+                            <td>@trainer.DatumVanaf.ToString("dd/MM/yyyy")</td>
+                            <td>@(trainer.DatumTot?.ToString("dd/MM/yyyy") ?? "Heden")</td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+  <div class="d-flex flex-wrap justify-content-end gap-2 mb-4">
+        @if (Model.ZitInMijnGroep)
+        {
+            <a asp-action="Verwijderen"
+               asp-route-id="@Model.Id"
+               class="aqua-btn aqua-btn-decline">
+                <i class="bi bi-person-dash me-1"></i>
+                Verwijderen uit mijn groep
+            </a>
+            @if(Model.IsActief)
+            { 
+               <a asp-action="InactiefZetten"
+               asp-route-id="@Model.Id"
+               class="aqua-btn aqua-btn-primary">
+                <i class="bi bi-person-x me-1"></i>
+                Inactief zetten
+                </a>
+            }
+           
+        }
+        else
+        {
+            <form asp-action="Toevoegen" asp-route-id="@Model.Id" method="post">
+                <button type="submit" class="aqua-btn aqua-btn-accept">
+                    <i class="bi bi-person-plus me-1"></i>
+                    Toevoegen aan mijn groep
+                </button>
+            </form>
+        }
+    </div>
+</div>
+@section Scripts {
+    <script>
+        setTimeout(() => {
+            document.getElementById("successAlert")?.remove();
+        }, 4000);
+    </script>
+}
+

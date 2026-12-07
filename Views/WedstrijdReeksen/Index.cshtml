@@ -1,0 +1,123 @@
+﻿@model Zwemclub.ViewModels.WedstrijdReeksen.WedstrijdReeksListViewModel
+
+@{
+    ViewData["Title"] = "Wedstrijdreeksen";
+}
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-2">Wedstrijdreeksen beheren</h1>
+            <p class="text-muted mb-0">Bekijk en beheer de reeksen van de wedstrijden.</p>
+        </div>
+
+        @if (Model.WedstrijdId.HasValue)
+        {
+            <a asp-action="Create"
+               asp-route-wedstrijdId="@Model.WedstrijdId"
+               class="aqua-btn aqua-btn-accept">
+                <i class="bi bi-plus-circle me-2"></i>Reeks toevoegen
+            </a>
+        }
+    </div>
+
+    @if (TempData["Success"] is string melding)
+    {
+        <div class="aqua-alert aqua-alert-success mb-4" id="successAlert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @melding
+        </div>
+    }
+
+    @if (TempData["Error"] is string foutmelding)
+    {
+        <div class="aqua-alert aqua-alert-danger mb-4">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @foutmelding
+        </div>
+    }
+
+    <div class="aqua-card mb-4">
+        <form asp-action="Index" method="get" class="row g-3 align-items-end">
+
+            <div class="col-12 col-md-6">
+                <label asp-for="WedstrijdId" class="form-label">Selecteer een wedstrijd:</label>
+
+                <select asp-for="WedstrijdId"
+                        asp-items="Model.Wedstrijden"
+                        class="form-select"
+                        onchange="this.form.submit()">
+                    <option value="">Alle wedstrijden</option>
+                </select>
+            </div>
+
+        </form>
+    </div>
+
+    <h4 class="fw-semibold mb-3">Wedstrijdreeksenoverzicht</h4>
+
+    <div class="aqua-table-container">
+        <table class="aqua-table">
+            <thead>
+                <tr>
+                    <th>Reekstype</th>
+                    <th>Geslacht</th>
+                    <th>Startuur</th>
+                    <th>Inschrijvingen</th>
+                    <th>Wedstrijd</th>
+                    <th>Acties</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                @foreach (var reeks in Model.WedstrijdReeksen)
+                {
+                    <tr>
+                        <td>@reeks.ReeksTypeNaam</td>
+                        <td>@reeks.GeslachtNaam</td>
+                        <td>@reeks.Startuur</td>
+                        <td>@reeks.AantalInschrijvingen/@reeks.MaxAantalInschrijvingen</td>
+                        <td>@reeks.WedstrijdNaam</td>
+
+                        <td>
+                            <div class="aqua-table-actions">
+                                <a asp-action="Update"
+                                   asp-route-id="@reeks.Id"
+                                   class="aqua-icon-btn aqua-icon-edit"
+                                   title="Bewerken"
+                                   aria-label="Wedstrijdreeks bewerken">
+                                    <i class="bi bi-pencil-square"></i>
+                                </a>
+
+                                <a asp-action="Delete"
+                                   asp-route-id="@reeks.Id"
+                                   class="aqua-icon-btn aqua-icon-delete"
+                                   title="Verwijderen"
+                                   aria-label="Wedstrijdreeks verwijderen">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    @if (!Model.WedstrijdReeksen.Any())
+    {
+        <div class="aqua-alert aqua-alert-info mt-3">
+            <i class="bi bi-info-circle"></i>
+            <span>Geen wedstrijdreeksen gevonden.</span>
+        </div>
+    }
+</div>
+
+<!-- Dit script zorgt ervoor dat de succesmelding na 4 seconden verdwijnt. -->
+@section Scripts {
+    <script>
+        setTimeout(() => {
+            document.getElementById("successAlert")?.remove();
+        }, 4000);
+    </script>
+}

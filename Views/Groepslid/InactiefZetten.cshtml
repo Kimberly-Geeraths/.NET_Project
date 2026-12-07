@@ -1,0 +1,91 @@
+﻿@model GroepslidDetailsViewModel
+
+@{
+    ViewData["Title"] = "Groepslid inactief zetten";
+}
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-2">
+                Inactief zetten:
+                <span style="color: var(--aqua-secondary);">
+                    @Model.Voornaam @Model.Naam
+                </span>
+            </h1>
+            <p class="text-muted mb-0">
+                Bevestig het inactief zetten van deze zwemmer.
+            </p>
+        </div>
+
+        <a asp-action="Details"
+           asp-route-id="@Model.Id"
+           class="aqua-btn aqua-btn-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Terug
+        </a>
+    </div>
+
+    @if (TempData["Error"] is string melding)
+    {
+        <div class="aqua-alert aqua-alert-danger mb-4">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @melding
+        </div>
+    }
+
+    <div class="aqua-alert aqua-alert-danger mb-4">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Ben je zeker dat je deze zwemmer inactief wilt zetten?
+    </div>
+
+    <div class="aqua-table-container mb-4">
+        <table class="aqua-table aqua-details-table">
+            <tbody>
+                <tr>
+                    <th scope="row">Lidnummer:</th>
+                    <td>@Model.UniekNummer</td>
+                </tr>
+                <tr>
+                    <th scope="row">Voornaam:</th>
+                    <td>@Model.Voornaam</td>
+                </tr>
+                <tr>
+                    <th scope="row">Naam:</th>
+                    <td>@Model.Naam</td>
+                </tr>
+                <tr>
+                    <th scope="row">Status:</th>
+                    <td>
+                        <span class="aqua-badge @(Model.IsActief ? "aqua-badge-success" : "aqua-badge-danger")">
+                            @(Model.IsActief ? "Actief" : "Inactief")
+                        </span>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <p class="text-muted">
+        De zwemmer wordt inactief binnen de zwemclub.
+        De bestaande trainerkoppelingen blijven behouden.
+    </p>
+
+    <form asp-action="InactiefZetten"
+          asp-route-id="@Model.Id"
+          method="post">
+
+        <input asp-for="Id" type="hidden" />
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Details"
+               asp-route-id="@Model.Id"
+               class="aqua-btn aqua-btn-secondary">
+                Annuleren
+            </a>
+
+            <button type="submit" class="aqua-btn aqua-btn-primary">
+                <i class="bi bi-person-x me-2"></i>Inactief zetten
+            </button>
+        </div>
+    </form>
+</div>

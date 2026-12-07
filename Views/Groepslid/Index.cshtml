@@ -1,0 +1,141 @@
+﻿@model GroepslidListViewModel
+
+@{
+    ViewData["Title"] = "Mijn groep";
+}
+
+<div class="container py-5">
+    <div class="mb-4">
+        <h1 class="fw-bold mb-2">Mijn groep</h1>
+        <p class="text-muted mb-0">
+            Bekijk en beheer de zwemmers in jouw groep.
+        </p>
+    </div>
+
+    @if (TempData["Success"] is string melding)
+    {
+        <div class="aqua-alert aqua-alert-success mb-4" id="successAlert">
+            <i class="bi bi-check-circle-fill me-2"></i>
+            @melding
+        </div>
+    }
+
+    @if (TempData["Error"] is string foutmelding)
+    {
+        <div class="aqua-alert aqua-alert-danger mb-4">
+            <i class="bi bi-exclamation-circle me-2"></i>
+            @foutmelding
+        </div>
+    }
+
+    <h2 class="aqua-card-title">Mijn zwemmers</h2>
+
+    <div class="aqua-table-container mb-4">
+        <table class="aqua-table">
+            <thead>
+                <tr>
+                    <th>Lidnummer</th>
+                    <th>Voornaam</th>
+                    <th>Naam</th>
+                    <th>Status</th>
+                    <th class="aqua-actions-column">Acties</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.MijnZwemmers.Any())
+                {
+                    <tr>
+                        <td colspan="5">Je hebt geen zwemmers in je groep.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var groepslid in Model.MijnZwemmers)
+                    {
+                        <tr>
+                            <td>@groepslid.UniekNummer</td>
+                            <td>@groepslid.Voornaam</td>
+                            <td>@groepslid.Naam</td>
+                            <td>
+                                <span class="aqua-badge @(groepslid.IsActief ? "aqua-badge-success" : "aqua-badge-danger")">
+                                    @(groepslid.IsActief ? "Actief" : "Inactief")
+                                </span>
+                            </td>
+
+                            <td class="aqua-actions-column">
+                                <div class="aqua-table-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@groepslid.Id"
+                                       class="aqua-icon-btn"
+                                       title="Details"
+                                       aria-label="Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <h2 class="aqua-card-title">Beschikbare zwemmers</h2>
+
+    <div class="aqua-table-container mb-4">
+        <table class="aqua-table">
+            <thead>
+                <tr>
+                    <th>Lidnummer</th>
+                    <th>Voornaam</th>
+                    <th>Naam</th>
+                    <th>Status</th>
+                    <th class="aqua-actions-column">Acties</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (!Model.BeschikbareZwemmers.Any())
+                {
+                    <tr>
+                        <td colspan="5">Geen beschikbare zwemmers.</td>
+                    </tr>
+                }
+                else
+                {
+                    @foreach (var groepslid in Model.BeschikbareZwemmers)
+                    {
+                        <tr>
+                            <td>@groepslid.UniekNummer</td>
+                            <td>@groepslid.Voornaam</td>
+                            <td>@groepslid.Naam</td>
+                            <td>
+                                <span class="aqua-badge @(groepslid.IsActief ? "aqua-badge-success" : "aqua-badge-danger")">
+                                    @(groepslid.IsActief ? "Actief" : "Inactief")
+                                </span>
+                            </td>
+                            <td class="aqua-actions-column">
+                                <div class="aqua-table-actions">
+                                    <a asp-action="Details"
+                                       asp-route-id="@groepslid.Id"
+                                       class="aqua-icon-btn"
+                                       title="Details"
+                                       aria-label="Details">
+                                        <i class="bi bi-eye"></i>
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        setTimeout(() => {
+            document.getElementById("successAlert")?.remove();
+        }, 4000);
+    </script>
+}

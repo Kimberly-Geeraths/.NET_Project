@@ -1,0 +1,62 @@
+﻿@model Zwemclub.ViewModels.WedstrijdReeksen.WedstrijdReeksDeleteViewModel
+
+@{
+    ViewData["Title"] = "Wedstrijdreeks verwijderen";
+}
+
+<div class="container py-5">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+        <div>
+            <h1 class="fw-bold mb-2">
+                Verwijderen: <span style="color: var(--aqua-secondary);">@Model.ReeksTypeNaam</span>
+            </h1>
+            <p class="text-muted mb-0">Bevestig het verwijderen van deze wedstrijdreeks.</p>
+        </div>
+
+        <a asp-action="Index" asp-route-wedstrijdId="@Model.WedstrijdId"
+           class="aqua-btn aqua-btn-secondary">
+            <i class="bi bi-arrow-left me-2"></i>Terug
+        </a>
+    </div>
+
+    <div class="aqua-alert aqua-alert-danger mb-4">
+        <i class="bi bi-exclamation-triangle me-2"></i>
+        Ben je zeker dat je deze wedstrijdreeks wilt verwijderen?
+    </div>
+
+    <div class="aqua-table-container mb-4">
+        <table class="aqua-table aqua-details-table">
+            <tbody>
+                <tr>
+                    <th scope="row">Wedstrijd:</th>
+                    <td>@Model.WedstrijdNaam</td>
+                </tr>
+                <tr>
+                    <th scope="row">Reekstype:</th>
+                    <td>@Model.ReeksTypeNaam</td>
+                </tr>
+                <tr>
+                    <th scope="row">Geslacht:</th>
+                    <td>@Model.GeslachtNaam</td>
+                </tr>
+                <tr>
+                    <th scope="row">Startuur:</th>
+                    <td>@Model.Startuur</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <form asp-action="Delete" asp-route-id="@Model.Id" method="post">
+        <input asp-for="Id" type="hidden" />
+
+        <div class="d-flex justify-content-end gap-2">
+            <a asp-action="Index" asp-route-wedstrijdId="@Model.WedstrijdId"
+               class="aqua-btn aqua-btn-secondary">Annuleren</a>
+
+            <button type="submit" class="aqua-btn aqua-btn-decline">
+                <i class="bi bi-trash me-2"></i>Verwijderen
+            </button>
+        </div>
+    </form>
+</div>
